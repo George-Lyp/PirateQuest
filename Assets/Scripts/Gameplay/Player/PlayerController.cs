@@ -48,12 +48,23 @@ namespace PirateQuest.Gameplay.Player
         {
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
 
-            rb.velocity = stateMachine.Current == PlayerState.Attack ? new Vector2(0, rb.velocity.y) : new Vector2(moveInput * moveSpeed, rb.velocity.y);
+            switch (stateMachine.Current)
+            {
+                case PlayerState.Attack:
+                    rb.velocity = new Vector2(0f, rb.velocity.y);
+                    break;
+                case PlayerState.Hurt:
+                case PlayerState.Dead:
+                    break;
+                default:
+                    rb.velocity = new Vector2(moveInput * moveSpeed, rb.velocity.y);
+                    break;
+            }
 
             if (jumpRequested)
             {
                 jumpRequested = false;
-                if (isGrounded && stateMachine.Current != PlayerState.Attack)
+                if (isGrounded && CanAct())
                 {
                     rb.velocity = new Vector2(rb.velocity.x, jumpForce);
                 }
@@ -61,7 +72,12 @@ namespace PirateQuest.Gameplay.Player
 
             stateMachine.Tick(Time.fixedDeltaTime, isGrounded, rb.velocity.x, rb.velocity.y);
         }
-
+        private bool CanAct()
+        {
+            return stateMachine.Current != PlayerState.Attack
+                && stateMachine.Current != PlayerState.Hurt
+                && stateMachine.Current != PlayerState.Dead;
+        }
         private void UpdateAnimator()
         {
             animator.SetFloat("Speed", Mathf.Abs(rb.velocity.x));
@@ -71,7 +87,7 @@ namespace PirateQuest.Gameplay.Player
 
         private void FaceMoveDirection()
         {
-            if (stateMachine.Current == PlayerState.Attack)
+            if (!CanAct())
             {
                 return;
             }

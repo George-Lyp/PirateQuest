@@ -33,6 +33,11 @@ namespace PirateQuest.Gameplay.Player
             {
                 return;
             }
+            PlayerState currentState = playerController.StateMachine.Current;
+            if (currentState == PlayerState.Hurt || currentState == PlayerState.Dead)
+            {
+                return;
+            }
             if (!playerController.IsGrounded)
             {
                 return;
@@ -81,6 +86,12 @@ namespace PirateQuest.Gameplay.Player
             {
                 hitbox.Close();
             }
+        }
+        public void CancelAttack()
+        {
+            comboIndex = 0;
+            attackBuffered = false;
+            CloseAllHitboxes();
         }
         private void EndAttack()
         {
