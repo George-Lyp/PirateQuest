@@ -6,11 +6,15 @@ using UnityEngine.SceneManagement;
 
 namespace PirateQuest.Gameplay.Player
 {
+
     public sealed class PlayerHealth : MonoBehaviour, IDamageable
     {
+        private const float KnockbackHoldTime = 0.25f;
+        private float knockbackVelocityX;
+        private float knockbackUntil;
         public const int MaxHealth = 100;
         private const float InvincibleDuration = 1f;
-        private const float KnockbackForceX = 8f;
+        private const float KnockbackForceX = 4f;
         private const float HurtLockTime = 0.4f;
         private const float DeathReloadDelay = 3f;
         private const string HurtStateName = "Player_Hit(ws)";
@@ -37,6 +41,13 @@ namespace PirateQuest.Gameplay.Player
             playerController = GetComponent<PlayerController>();
             playerCombat = GetComponent<PlayerCombat>();
         }
+        private void FixedUpdate()
+        {
+            if (Time.time < knockbackUntil)
+            {
+                rb.velocity = new Vector2(knockbackVelocityX, rb.velocity.y);
+            }
+        }
         public void TakeDamage(int damage, Vector2 sourcePosition)
         {
             if (isDead || IsInvincible || damage <= 0)
@@ -57,8 +68,10 @@ namespace PirateQuest.Gameplay.Player
             animator.SetBool(HurtParamName, true);
             animator.Play(HurtStateName, 0, 0f);
 
-            float direction = Mathf.Sign(transform.position.x - sourcePosition.x);
-            rb.velocity = new Vector2(direction * KnockbackForceX, rb.velocity.y);
+            int direction = transform.position.x >= sourcePosition.x ? 1 : -1;
+            knockbackVelocityX = direction * KnockbackForceX;
+            knockbackUntil = Time.time + KnockbackHoldTime;
+            rb.velocity = new Vector2(knockbackVelocityX, rb.velocity.y);
             StartCoroutine(RecoverFromHurt());
         }
         private IEnumerator RecoverFromHurt()
@@ -68,6 +81,12 @@ namespace PirateQuest.Gameplay.Player
             if (isDead)
             {
                 yield break;
+            }
+
+            float airborneDeadline = Time.time + 1.5f;
+            while (!isDead && !playerController.IsGrounded && Time.time < airborneDeadline)
+            {
+                yield return null;
             }
 
             animator.SetBool(HurtParamName, false);

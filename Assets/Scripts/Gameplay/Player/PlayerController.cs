@@ -54,6 +54,7 @@ namespace PirateQuest.Gameplay.Player
                     rb.velocity = new Vector2(0f, rb.velocity.y);
                     break;
                 case PlayerState.Hurt:
+                    break;
                 case PlayerState.Dead:
                     break;
                 default:

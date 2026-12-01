@@ -12,20 +12,38 @@ namespace PirateQuest.Gameplay.Player
         [SerializeField] private string idleStateName = "Player_Idle(ws)";
         [SerializeField] private string runStateName = "Player_Run(ws)";
         [SerializeField] private float stateBlendTime = 0.05f;
-        [Header("组件引用")]
-        [SerializeField] private Animator animator;
-        [SerializeField] private Rigidbody2D rb;
-        [SerializeField] private PlayerController playerController;
+        [Header("连段")]
+        [SerializeField] private float comboGraceWindow = 0.45f;
         [Header("碰撞箱")]
         [SerializeField] private PlayerAttackHitbox[] hitboxes;
+        private Animator animator;
+        private Rigidbody2D rb;
+        private PlayerController playerController;
         private int comboIndex;
         private bool attackBuffered;
-        public bool IsAttacking => comboIndex > 0;
+        private float comboGraceUntil;
+        private bool isAttacking;
+        public bool IsAttacking => isAttacking;
         private void Awake()
         {
             animator = GetComponent<Animator>();
             rb = GetComponent<Rigidbody2D>();
             playerController = GetComponent<PlayerController>();
+        }
+        private void Update()
+        {
+            if (comboIndex == 0)
+            {
+                return;
+            }
+            if (playerController.StateMachine.Current == PlayerState.Attack)
+            {
+                return;
+            }
+            if (Time.time > comboGraceUntil)
+            {
+                comboIndex = 0;
+            }
         }
         public void OnAttack(InputAction.CallbackContext context)
         {
@@ -42,16 +60,24 @@ namespace PirateQuest.Gameplay.Player
             {
                 return;
             }
-            attackBuffered = true;
-            if (comboIndex == 0)
+            if (currentState == PlayerState.Attack)
             {
-                StartAttack(1);
+                attackBuffered = true;
+                return;
             }
+            if (comboIndex > 0 && comboIndex < attackStateNames.Length && Time.time <= comboGraceUntil)
+            {
+                StartAttack(comboIndex + 1);
+                return;
+            }
+            StartAttack(1);
         }
         private void StartAttack(int index)
         {
             comboIndex = index;
             attackBuffered = false;
+            comboGraceUntil = 0f;
+            isAttacking = true;
             CloseAllHitboxes();
             playerController.StateMachine.TryChange(PlayerState.Attack);
             animator.Play(attackStateNames[index - 1], 0, 0f);
@@ -91,12 +117,15 @@ namespace PirateQuest.Gameplay.Player
         {
             comboIndex = 0;
             attackBuffered = false;
+            comboGraceUntil = 0f;
+            isAttacking = false;
             CloseAllHitboxes();
         }
         private void EndAttack()
         {
-            comboIndex = 0;
             attackBuffered = false;
+            isAttacking = false;
+            comboGraceUntil = Time.time + comboGraceWindow;
             playerController.StateMachine.TryChange(PlayerState.Idle);
             bool isMoving = Mathf.Abs(rb.velocity.x) > RunThreshold;
             string nextState = (isMoving && playerController.IsGrounded) ? runStateName : idleStateName;

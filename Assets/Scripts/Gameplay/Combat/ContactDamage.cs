@@ -10,6 +10,11 @@ namespace PirateQuest.Gameplay.Combat
 
         private void OnTriggerStay2D(Collider2D other)
         {
+            if (other.isTrigger)
+            {
+                return;
+            }
+
             if (((1 << other.gameObject.layer) & targetLayers) == 0)
             {
                 return;
