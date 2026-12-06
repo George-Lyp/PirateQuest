@@ -3,7 +3,7 @@ using System.Collections;
 using PirateQuest.Core.Combat;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using PirateQuest.Core;
 namespace PirateQuest.Gameplay.Player
 {
 
@@ -16,7 +16,7 @@ namespace PirateQuest.Gameplay.Player
         private const float InvincibleDuration = 1f;
         private const float KnockbackForceX = 4f;
         private const float HurtLockTime = 0.4f;
-        private const float DeathReloadDelay = 3f;
+        private const float DeathReloadDelay = 1.5f;
         private const string HurtStateName = "Player_Hit(ws)";
         private const string HurtParamName = "IsHurt";
         [Header("动画")]
@@ -118,6 +118,7 @@ namespace PirateQuest.Gameplay.Player
         private IEnumerator ReloadAfterDeath()
         {
             yield return new WaitForSecondsRealtime(DeathReloadDelay);
+            yield return ScreenFader.Instance.FadeOut();
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
