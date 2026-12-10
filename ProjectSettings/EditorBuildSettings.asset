@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/PalmTreeIsland.unity
+    path: Assets/Scenes/Boot.unity
+    guid: 9f05dcdb17e86a74ebf6459d883e54d2
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 5a70cfb76b238874d84bc1a17271b320
+  - enabled: 1
+    path: Assets/Scenes/Area1_PalmTree.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   m_configObjects: {}

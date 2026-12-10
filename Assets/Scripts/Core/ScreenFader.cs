@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,7 +20,7 @@ namespace PirateQuest.Core
             DontDestroyOnLoad(gameObject);
 
             canvasGroup = GetComponent<CanvasGroup>();
-            canvasGroup.alpha = 1f;//黑色
+            canvasGroup.alpha = 1f;
         }
 
         private void OnEnable()
@@ -53,6 +54,17 @@ namespace PirateQuest.Core
         public IEnumerator FadeIn()
         {
             yield return Fade(0f, fadeDuration);
+        }
+
+        public void FadeOutThen(Action onComplete)
+        {
+            StartCoroutine(FadeOutThenRoutine(onComplete));
+        }
+
+        private IEnumerator FadeOutThenRoutine(Action onComplete)
+        {
+            yield return Fade(1f, fadeDuration);
+            onComplete?.Invoke();
         }
 
         private IEnumerator Fade(float target, float duration)
