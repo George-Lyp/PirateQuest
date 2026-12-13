@@ -58,3 +58,6 @@ Thumbs.db
 # Audio that must not be redistributed (see CREDITS.md)
 # ------------------------------------------------------------------
 Assets/Audio/LocalOnly/
+
+# 与项目无关的临时导出目录
+resources/

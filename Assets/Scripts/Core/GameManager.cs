@@ -87,6 +87,11 @@ namespace PirateQuest.Core
             Time.timeScale = 1f;
             SceneManager.LoadScene(MainMenuSceneIndex);
         }
+                // 待应用出生点只生效一次
+        public void ConsumePendingSpawn()
+        {
+            HasPendingSpawn = false;
+        }
         /*
         private void OnDestroy()
         {
@@ -96,5 +101,6 @@ namespace PirateQuest.Core
             }
         }
         */
+
     }
 }
