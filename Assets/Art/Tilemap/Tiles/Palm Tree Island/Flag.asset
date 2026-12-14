@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Flag
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: 90747eb0d543d404b8a727179481692b, type: 3}
+  - {fileID: 21300000, guid: 0663eb8e5c65e1d4fa1b5eca88ad6833, type: 3}
+  - {fileID: 21300000, guid: e7ac9ef2d135ed844b0107b1ed7365ae, type: 3}
+  - {fileID: 21300000, guid: f191dc8b2abd0c644b1dd22c8498c79b, type: 3}
+  - {fileID: 21300000, guid: 720215690c16f3a4e973218fe9d05c53, type: 3}
+  - {fileID: 21300000, guid: f6a754e82db6b1b4b84085793be2e447, type: 3}
+  - {fileID: 21300000, guid: 610608131fc298d4a8a7db99ddd90791, type: 3}
+  - {fileID: 21300000, guid: a6f87db7ceea4694583aebac1fb43237, type: 3}
+  - {fileID: 21300000, guid: a6f87db7ceea4694583aebac1fb43237, type: 3}
+  m_MinSpeed: 12
+  m_MaxSpeed: 12
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

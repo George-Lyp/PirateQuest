@@ -53,6 +53,12 @@ TagManager:
   - name: Middle
     uniqueID: 3279218363
     locked: 0
+  - name: Player
+    uniqueID: 4273433905
+    locked: 0
+  - name: Enemy
+    uniqueID: 3169634527
+    locked: 0
   - name: Front1
     uniqueID: 1916328323
     locked: 0
@@ -61,10 +67,4 @@ TagManager:
     locked: 0
   - name: Front3
     uniqueID: 2634423593
-    locked: 0
-  - name: Player
-    uniqueID: 4273433905
-    locked: 0
-  - name: Enemy
-    uniqueID: 3169634527
     locked: 0

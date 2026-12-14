@@ -1,3 +1,4 @@
+using PirateQuest.Core;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,9 +6,7 @@ namespace PirateQuest.UI
 {
     public sealed class SettingsPanel : MonoBehaviour
     {
-        public const string MusicKey = "opt_music";
-        public const string SfxKey = "opt_sfx";
-        public const string VolumeKey = "opt_volume";
+        private const float DefaultVolume = 0.8f;
 
         [Header("引用")]
         [SerializeField] private Slider volumeSlider;
@@ -23,46 +22,77 @@ namespace PirateQuest.UI
 
         private void OnEnable()
         {
-            musicOn = PlayerPrefs.GetInt(MusicKey, 1) == 1;
-            sfxOn = PlayerPrefs.GetInt(SfxKey, 1) == 1;
+            musicOn = PlayerPrefs.GetInt(SettingsPanelKeys.MusicOn, 1) == 1;
+            sfxOn = PlayerPrefs.GetInt(SettingsPanelKeys.SfxOn, 1) == 1;
+
+            float volume = PlayerPrefs.GetFloat(SettingsPanelKeys.MasterVolume, DefaultVolume);
 
             if (volumeSlider != null)
             {
-                volumeSlider.SetValueWithoutNotify(PlayerPrefs.GetFloat(VolumeKey, 1f));
+                volumeSlider.SetValueWithoutNotify(volume);
             }
 
             RefreshIcons();
+            ApplyVolumeToAudio(volume);
         }
 
         public void ToggleMusic()
         {
             musicOn = !musicOn;
-            PlayerPrefs.SetInt(MusicKey, musicOn ? 1 : 0);
+
+            PlayerPrefs.SetInt(SettingsPanelKeys.MusicOn, musicOn ? 1 : 0);
             PlayerPrefs.Save();
+
             RefreshIcons();
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetMusicMuted(!musicOn);
+            }
         }
 
         public void ToggleSfx()
         {
             sfxOn = !sfxOn;
-            PlayerPrefs.SetInt(SfxKey, sfxOn ? 1 : 0);
+
+            PlayerPrefs.SetInt(SettingsPanelKeys.SfxOn, sfxOn ? 1 : 0);
             PlayerPrefs.Save();
+
             RefreshIcons();
+
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetSfxMuted(!sfxOn);
+            }
         }
 
         public void OnVolumeChanged(float value)
         {
-            PlayerPrefs.SetFloat(VolumeKey, value);
+            PlayerPrefs.SetFloat(SettingsPanelKeys.MasterVolume, value);
             PlayerPrefs.Save();
+
+            ApplyVolumeToAudio(value);
+        }
+
+        private void ApplyVolumeToAudio(float volume)
+        {
+            if (AudioManager.Instance != null)
+            {
+                AudioManager.Instance.SetMasterVolume(volume);
+            }
         }
 
         private void RefreshIcons()
         {
             if (musicIcon != null && iconOn != null && iconOff != null)
+            {
                 musicIcon.sprite = musicOn ? iconOn : iconOff;
+            }
 
             if (sfxIcon != null && iconOn != null && iconOff != null)
+            {
                 sfxIcon.sprite = sfxOn ? iconOn : iconOff;
+            }
         }
     }
 }

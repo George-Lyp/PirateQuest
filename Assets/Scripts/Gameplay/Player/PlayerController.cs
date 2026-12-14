@@ -15,10 +15,15 @@ namespace PirateQuest.Gameplay.Player
         [SerializeField] private float groundCheckRadius = 0.12f;
         [SerializeField] private LayerMask groundLayer;
 
+        [Header("材质")]
+        public PhysicsMaterial2D wall;
+        public PhysicsMaterial2D normal;
+
         [Header("调试")]
         [SerializeField] private bool drawGroundGizmo = true;
 
         private Rigidbody2D rb;
+        private CapsuleCollider2D coll;
         private Animator animator;
         private SpriteRenderer spriteRenderer;
 
@@ -36,6 +41,7 @@ namespace PirateQuest.Gameplay.Player
             rb = GetComponent<Rigidbody2D>();
             animator = GetComponent<Animator>();
             spriteRenderer = GetComponent<SpriteRenderer>();
+            coll = GetComponent<CapsuleCollider2D>();
         }
 
         private void Update()
@@ -43,11 +49,10 @@ namespace PirateQuest.Gameplay.Player
             UpdateAnimator();
             FaceMoveDirection();
         }
-
         private void FixedUpdate()
         {
             isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
-
+            coll.sharedMaterial = isGrounded ? normal : wall;
             switch (stateMachine.Current)
             {
                 case PlayerState.Attack:
