@@ -22,13 +22,11 @@ namespace PirateQuest.Gameplay.Enemies
         [Header("攻击")]
         [SerializeField] private float attackRange = 1.2f;
         [SerializeField] private float windupTime = 0.3f;
-        [SerializeField] private float attackOpenTime = 0.15f;
-        [SerializeField] private float attackCloseTime = 0.35f;
         [SerializeField] private float attackTotalTime = 0.4f;
         [SerializeField] private float recoverTime = 0.5f;
         [SerializeField] private float attackCooldown = 3f;
         [SerializeField] private Collider2D attackHitbox;
-        [SerializeField] private ContactDamage bodyContact;
+        [SerializeField] private Collider2D bodyHitbox;
 
         [Header("攻击冲刺")]
         [SerializeField] private float dashSpeed = 8f;
@@ -39,7 +37,6 @@ namespace PirateQuest.Gameplay.Enemies
         private int patrolDirection = 1;
         private float nextHopTime;
         private float nextAttackTime;
-        private bool attackWindowOpen;
 
         protected override string StatePrefix => "PinkStar_";
 
@@ -126,7 +123,7 @@ namespace PirateQuest.Gameplay.Enemies
             ChangeState(EnemyState.Windup);
             animator.Play(StatePrefix + "Windup");
             SetVelocityX(0f);
-            bodyContact.enabled = false;
+            //bodyHitbox.enabled = false;
         }
 
         private void TickWindup()
@@ -135,7 +132,6 @@ namespace PirateQuest.Gameplay.Enemies
             {
                 ChangeState(EnemyState.Attack);
                 animator.Play(StatePrefix + "Attack");
-                attackWindowOpen = false;
 
                 dashFinished = false;
                 SetVelocityX(facing * dashSpeed);
@@ -149,18 +145,7 @@ namespace PirateQuest.Gameplay.Enemies
                 dashFinished = true;
                 SetVelocityX(0f);
             }
-
-            if (!attackWindowOpen && stateTime >= attackOpenTime)
-            {
-                attackWindowOpen = true;
-                attackHitbox.enabled = true;
-            }
-
-            if (attackWindowOpen && stateTime >= attackCloseTime)
-            {
-                attackHitbox.enabled = false;
-            }
-
+            attackHitbox.enabled = true;
             if (stateTime >= attackTotalTime)
             {
                 attackHitbox.enabled = false;
@@ -174,7 +159,7 @@ namespace PirateQuest.Gameplay.Enemies
             if (stateTime >= recoverTime)
             {
                 nextAttackTime = Time.time + attackCooldown;
-                bodyContact.enabled = true;
+                //bodyHitbox.enabled = true;
                 ChangeState(EnemyState.Chase);
                 animator.CrossFade(StatePrefix + "Idle", 0.05f);
             }
@@ -193,13 +178,13 @@ namespace PirateQuest.Gameplay.Enemies
         {
             base.EnterHurt(sourcePosition);
             attackHitbox.enabled = false;
-            bodyContact.enabled = true;
+            //bodyHitbox.enabled = true;
         }
 
         protected override void Die()
         {
             attackHitbox.enabled = false;
-            bodyContact.enabled = false;
+            bodyHitbox.enabled = false;
             base.Die();
         }
         private void OnDrawGizmosSelected()

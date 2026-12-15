@@ -134,7 +134,6 @@ namespace PirateQuest.Gameplay.Enemies
             Invoke(nameof(PlayDeadGround), deadHitTime);
             Invoke(nameof(FinishDeath), deadHitTime + deadGroundHold);
         }
-
         private void PlayDeadGround()
         {
             animator.Play(StatePrefix + "DeadGround");

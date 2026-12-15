@@ -22,6 +22,15 @@ namespace PirateQuest.Gameplay.Player
         [Header("调试")]
         [SerializeField] private bool drawGroundGizmo = true;
 
+        [Header("跳跃手感")]
+        [SerializeField] private float coyoteTime = 0.1f;
+        [SerializeField] private float jumpBufferTime = 0.1f;
+        [Range(0.1f, 1f)]
+        [SerializeField] private float jumpCutMultiplier = 0.5f;
+        private float lastGroundedTime;
+        private float jumpBufferedUntil;
+        private bool isJumping;
+        private bool jumpCutRequested;
         private Rigidbody2D rb;
         private CapsuleCollider2D coll;
         private Animator animator;
@@ -67,13 +76,32 @@ namespace PirateQuest.Gameplay.Player
                     break;
             }
 
-            if (jumpRequested)
+            if (isGrounded)
             {
-                jumpRequested = false;
-                if (isGrounded && CanAct())
+                lastGroundedTime = Time.time;
+            }
+
+            bool canJump = isGrounded || Time.time - lastGroundedTime <= coyoteTime;
+            if (Time.time <= jumpBufferedUntil && canJump && !isJumping && CanAct())
+            {
+                jumpBufferedUntil = 0f;
+                isJumping = true;
+                rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            }
+
+            if (jumpCutRequested)
+            {
+                jumpCutRequested = false;
+                if (isJumping && rb.velocity.y > 0f)
                 {
-                    rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                    rb.velocity = new Vector2(rb.velocity.x, rb.velocity.y * jumpCutMultiplier);
                 }
+                isJumping = false;
+            }
+
+            if (rb.velocity.y <= 0f)
+            {
+                isJumping = false;
             }
 
             stateMachine.Tick(Time.fixedDeltaTime, isGrounded, rb.velocity.x, rb.velocity.y);
@@ -113,11 +141,19 @@ namespace PirateQuest.Gameplay.Player
 
         public void OnJump(InputAction.CallbackContext context)
         {
-            if (!context.performed)
+            if (!CanAct())
             {
                 return;
             }
-            jumpRequested = true;
+
+            if (context.started || context.performed)
+            {
+                jumpBufferedUntil = Time.time + jumpBufferTime;
+            }
+            else if (context.canceled)
+            {
+                jumpCutRequested = true;
+            }
         }
 
         private void OnDrawGizmosSelected()

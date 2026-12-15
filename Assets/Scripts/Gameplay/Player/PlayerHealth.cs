@@ -17,14 +17,19 @@ namespace PirateQuest.Gameplay.Player
         private const float KnockbackForceX = 4f;
         private const float HurtLockTime = 0.4f;
         private const float DeathReloadDelay = 1.5f;
-        private const string HurtStateName = "Player_Hit(ws)";
+
         private const string HurtParamName = "IsHurt";
+        private const string DeadParamName = "IsDead";
+
+        [Header("死亡")]
+        [SerializeField] private float killY = -8f;
+        [SerializeField] private string DeadStateName = "Player_Dead";
 
         [Header("动画")]
         [SerializeField] private string idleStateName = "Player_Idle(ws)";
         [SerializeField] private string runStateName = "Player_Run(ws)";
+        [SerializeField] private string HurtStateName = "Player_Hit(ws)";
         [SerializeField] private float stateBlendTime = 0.05f;
-
         private Rigidbody2D rb;
         private Animator animator;
         private PlayerController playerController;
@@ -49,6 +54,13 @@ namespace PirateQuest.Gameplay.Player
             playerCombat = GetComponent<PlayerCombat>();
         }
 
+        private void Update()
+        {
+            if (!isDead && transform.position.y < killY)
+            {
+                Die();
+            }
+        }
         private void FixedUpdate()
         {
             if (Time.time < knockbackUntil)
@@ -122,12 +134,17 @@ namespace PirateQuest.Gameplay.Player
 
         private void Die()
         {
+            if (isDead)
+            {
+                return;
+            }
             isDead = true;
             playerCombat.CancelAttack();
             playerController.StateMachine.TryChange(PlayerState.Dead);
-            animator.SetBool(HurtParamName, true);
-            animator.Play(HurtStateName, 0, 0f);
+            animator.SetBool(HurtParamName, false);
+            animator.SetBool(DeadParamName, true);
             rb.velocity = new Vector2(0f, rb.velocity.y);
+            animator.Play(DeadStateName, 0, 0f);
 
             StartCoroutine(NotifyDeathAfterDelay());
         }

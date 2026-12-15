@@ -5,7 +5,7 @@ namespace PirateQuest.Gameplay.Combat
 {
     public sealed class ContactDamage : MonoBehaviour
     {
-        [SerializeField] private int damage = 20;
+        [SerializeField] private int damage;
         [SerializeField] private LayerMask targetLayers;
 
         private void OnTriggerStay2D(Collider2D other)
