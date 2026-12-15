@@ -45,7 +45,7 @@ namespace PirateQuest.UI
             Time.timeScale = 1f;
             if (GameManager.Instance != null && playerController != null)
             {
-                GameManager.Instance.SaveNow(playerController.transform.position);
+                GameManager.Instance.SaveNow();
                 GameManager.Instance.ReturnToMainMenu();
             }
         }

@@ -54,7 +54,7 @@ namespace PirateQuest.Core
         public void SetMasterVolume(float value01) => ApplyDb(SettingsPanelKeys.MasterMixer, value01);
         public void SetMusicMuted(bool muted) => ApplyDb(SettingsPanelKeys.MusicMixer, muted ? 0f : 1f);
         public void SetSfxMuted(bool muted) => ApplyDb(SettingsPanelKeys.SfxMixer, muted ? 0f : 1f);
- 
+
         private void ApplyDb(string parameter, float value01)
         {
             if (mixer == null) return;

@@ -15,11 +15,13 @@ namespace PirateQuest.Core
         private int currentArea;
         private bool dashUnlocked;
         private float runStartTime;
+        private bool mapFragmentCollected;
 
         public int Coins => coins;
         public int CurrentArea => currentArea;
         public bool DashUnlocked => dashUnlocked;
         public float ElapsedTime => Time.time - runStartTime;
+        public bool MapFragmentCollected => mapFragmentCollected;
 
         public Vector2 PendingSpawnPosition { get; private set; }
         public bool HasPendingSpawn { get; private set; }
@@ -38,6 +40,7 @@ namespace PirateQuest.Core
         {
             SaveSystem.Delete();
             coins = 0;
+            mapFragmentCollected = false;
             dashUnlocked = false;
             currentArea = FirstAreaSceneIndex;
             runStartTime = Time.time;
@@ -47,18 +50,18 @@ namespace PirateQuest.Core
 
         public void BeginFromSave(SaveData data)
         {
-            coins = data.Coins;
-            dashUnlocked = data.DashUnlocked;
+            coins = 0;
+            mapFragmentCollected = false;
             currentArea = data.AreaIndex;
             runStartTime = Time.time;
-            PendingSpawnPosition = data.Position;
-            HasPendingSpawn = true;
+            dashUnlocked = currentArea >= FirstAreaSceneIndex + 2;
             CoinsChanged?.Invoke(coins);
         }
 
         public void SetCurrentArea(int areaIndex)
         {
             currentArea = areaIndex;
+            dashUnlocked = currentArea >= FirstAreaSceneIndex + 2;
         }
 
         public void UnlockDash()
@@ -76,21 +79,26 @@ namespace PirateQuest.Core
             coins = Mathf.Max(coins + amount, 0);
             CoinsChanged?.Invoke(coins);
         }
-
-        public void SaveNow(Vector2 playerPosition)
+        public void CollectMapFragment()
         {
-            SaveSystem.Save(currentArea, playerPosition, coins, dashUnlocked);
+            mapFragmentCollected = true;
+        }
+        public void ResetRunStats()
+        {
+            coins = 0;
+            mapFragmentCollected = false;
+            dashUnlocked = currentArea >= FirstAreaSceneIndex + 2;
+            CoinsChanged?.Invoke(coins);
+        }
+        public void SaveNow()
+        {
+            SaveSystem.Save(currentArea);
         }
 
         public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene(MainMenuSceneIndex);
-        }
-                // 待应用出生点只生效一次
-        public void ConsumePendingSpawn()
-        {
-            HasPendingSpawn = false;
         }
         /*
         private void OnDestroy()

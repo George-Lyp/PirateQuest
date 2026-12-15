@@ -42,6 +42,10 @@ namespace PirateQuest.UI
         public void Retry()
         {
             Time.timeScale = 1f;
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.ResetRunStats();
+            }
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 

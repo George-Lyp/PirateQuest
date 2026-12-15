@@ -5,9 +5,6 @@ namespace PirateQuest.Core
     public struct SaveData
     {
         public int AreaIndex;
-        public Vector2 Position;
-        public int Coins;
-        public bool DashUnlocked;
     }
 
     public static class SaveSystem
@@ -24,14 +21,10 @@ namespace PirateQuest.Core
 
         public static bool HasSave => PlayerPrefs.GetInt(KeyExists, 0) == 1;
 
-        public static void Save(int areaIndex, Vector2 position, int coins, bool dashUnlocked)
+        public static void Save(int areaIndex)
         {
             PlayerPrefs.SetInt(KeyExists, 1);
             PlayerPrefs.SetInt(KeyArea, areaIndex);
-            PlayerPrefs.SetFloat(KeyX, position.x);
-            PlayerPrefs.SetFloat(KeyY, position.y);
-            PlayerPrefs.SetInt(KeyCoins, coins);
-            PlayerPrefs.SetInt(KeyDash, dashUnlocked ? 1 : 0);
             PlayerPrefs.Save();
         }
 
@@ -45,9 +38,6 @@ namespace PirateQuest.Core
             }
 
             data.AreaIndex = PlayerPrefs.GetInt(KeyArea, GameManager.FirstAreaSceneIndex);
-            data.Position = new Vector2(PlayerPrefs.GetFloat(KeyX, 0f), PlayerPrefs.GetFloat(KeyY, 0f));
-            data.Coins = PlayerPrefs.GetInt(KeyCoins, 0);
-            data.DashUnlocked = PlayerPrefs.GetInt(KeyDash, 0) == 1;
             return true;
         }
 

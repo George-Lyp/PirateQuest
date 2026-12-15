@@ -27,8 +27,8 @@ namespace PirateQuest.Gameplay.Player
         [SerializeField] private float jumpBufferTime = 0.1f;
         [Range(0.1f, 1f)]
         [SerializeField] private float jumpCutMultiplier = 0.5f;
-        private float lastGroundedTime;
-        private float jumpBufferedUntil;
+        private float lastGroundedTime = -1f;
+        private float jumpBufferedUntil = -1f;
         private bool isJumping;
         private bool jumpCutRequested;
         private Rigidbody2D rb;
@@ -65,7 +65,7 @@ namespace PirateQuest.Gameplay.Player
             switch (stateMachine.Current)
             {
                 case PlayerState.Attack:
-                    rb.velocity = new Vector2(0f, rb.velocity.y);
+                    rb.velocity = new Vector2(isGrounded ? 0f : rb.velocity.x, rb.velocity.y);
                     break;
                 case PlayerState.Hurt:
                     break;
