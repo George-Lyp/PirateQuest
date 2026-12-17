@@ -62,6 +62,7 @@ namespace PirateQuest.Core
         {
             currentArea = areaIndex;
             dashUnlocked = currentArea >= FirstAreaSceneIndex + 2;
+            mapFragmentCollected = false;
         }
 
         public void UnlockDash()

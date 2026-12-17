@@ -9,6 +9,8 @@ namespace PirateQuest.Gameplay.Items
         Coin,
         Diamond,
         MapFragment,
+        Dash,
+        Heal,
     }
 
     public sealed class PickupItem : MonoBehaviour
@@ -46,6 +48,13 @@ namespace PirateQuest.Gameplay.Items
                     break;
                 case PickupType.MapFragment:
                     GameManager.Instance.CollectMapFragment();
+                    break;
+                case PickupType.Dash:
+                    GameManager.Instance.UnlockDash();
+                    break;
+                case PickupType.Heal:
+                    PlayerHealth health = other.GetComponent<PlayerHealth>();
+                    health.Heal(PlayerHealth.MaxHealth / 2);
                     break;
             }
 

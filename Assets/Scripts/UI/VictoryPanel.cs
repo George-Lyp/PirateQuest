@@ -40,14 +40,17 @@ namespace PirateQuest.UI
             if (panelRoot != null) panelRoot.SetActive(true);
         }
 
-        public void ReturnToMainMenu()
+       public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
-            if (GameManager.Instance != null && playerController != null)
+
+            if (GameManager.Instance == null)
             {
-                GameManager.Instance.SaveNow();
-                GameManager.Instance.ReturnToMainMenu();
+                return;
             }
+
+            SaveSystem.Delete();
+            GameManager.Instance.ReturnToMainMenu();
         }
     }
 }

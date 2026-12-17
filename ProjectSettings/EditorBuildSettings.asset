@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 5a70cfb76b238874d84bc1a17271b320
   - enabled: 1
-    path: Assets/Scenes/Area1_PalmTree.unity
+    path: Assets/Scenes/Area1_PalmTreeIsland.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/Area2_PalmTreeIsland.unity
+    guid: 930faa934782e114ab7f8a723b9b5932
   m_configObjects: {}
