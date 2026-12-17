@@ -2,6 +2,7 @@ using System;
 using PirateQuest.Core.Combat;
 using UnityEngine;
 using System.Collections.Generic;
+using PirateQuest.Core;
 namespace PirateQuest.Gameplay.Player
 {
     public sealed class PlayerAttackHitbox : MonoBehaviour
@@ -9,6 +10,7 @@ namespace PirateQuest.Gameplay.Player
         [SerializeField] private Collider2D hitboxCollider;
         [SerializeField] private LayerMask targetLayers;
         [SerializeField] private int damage = 20;
+        [SerializeField] private float shakeForce = 0.2f;
         private readonly HashSet<IDamageable> damagedTargets = new HashSet<IDamageable>();
         public event Action<Collider2D> Hit;
 
@@ -45,6 +47,7 @@ namespace PirateQuest.Gameplay.Player
                 return;
             }
             damageable.TakeDamage(damage, transform.position);
+            CameraShake.Shake(shakeForce);
             Hit?.Invoke(other);
         }
     }

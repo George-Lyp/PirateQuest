@@ -111,6 +111,7 @@ namespace PirateQuest.Gameplay.Player
                 jumpBufferedUntil = 0f;
                 isJumping = true;
                 rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+                AudioManager.Play(SfxId.Jump);
             }
 
             if (jumpCutRequested)
@@ -239,6 +240,7 @@ namespace PirateQuest.Gameplay.Player
 
         private void StartDash()
         {
+            AudioManager.Play(SfxId.Dash);
             dashDirection = Mathf.Abs(moveInput) > 0.1f
                 ? Mathf.Sign(moveInput)
                 : Mathf.Sign(transform.localScale.x);

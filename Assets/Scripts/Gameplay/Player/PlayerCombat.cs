@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using PirateQuest.Core;
 
 namespace PirateQuest.Gameplay.Player
 {
@@ -104,6 +105,7 @@ namespace PirateQuest.Gameplay.Player
 
         private void StartAttack(int index)
         {
+            AudioManager.Play(SfxId.Attack);
             comboIndex = index;
             attackBuffered = false;
             comboGraceUntil = 0f;
@@ -115,6 +117,7 @@ namespace PirateQuest.Gameplay.Player
 
         private void TryStartAirAttack()
         {
+            AudioManager.Play(SfxId.Attack);
             if (isAirAttacking || airAttackUsed || rb.velocity.y >= 0)
             {
                 return;

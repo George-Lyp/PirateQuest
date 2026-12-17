@@ -22,7 +22,7 @@ namespace PirateQuest.Gameplay.Player
         private const string DeadParamName = "IsDead";
 
         [Header("死亡")]
-        [SerializeField] private float killY = -8f;
+        [SerializeField] private float killY = -13f;
         [SerializeField] private string DeadStateName = "Player_Dead";
 
         [Header("动画")]
@@ -30,6 +30,8 @@ namespace PirateQuest.Gameplay.Player
         [SerializeField] private string runStateName = "Player_Run(ws)";
         [SerializeField] private string HurtStateName = "Player_Hit(ws)";
         [SerializeField] private float stateBlendTime = 0.05f;
+        [Header("震屏")]
+        [SerializeField] private float hurtShakeForce = 0.5f;
         private Rigidbody2D rb;
         private Animator animator;
         private PlayerController playerController;
@@ -79,6 +81,8 @@ namespace PirateQuest.Gameplay.Player
             currentHealth = Mathf.Max(currentHealth - damage, 0);
             HealthChanged?.Invoke(currentHealth, MaxHealth);
             invincibleUntil = Time.time + InvincibleDuration;
+            CameraShake.Shake(hurtShakeForce);
+            AudioManager.Play(SfxId.Hurt);
 
             if (currentHealth == 0)
             {

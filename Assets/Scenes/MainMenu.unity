@@ -2789,6 +2789,7 @@ GameObject:
   - component: {fileID: 1588853335}
   - component: {fileID: 1588853334}
   - component: {fileID: 1588853338}
+  - component: {fileID: 1588853339}
   m_Layer: 5
   m_Name: MenuCanvas
   m_TagString: Untagged
@@ -2898,6 +2899,18 @@ MonoBehaviour:
   mainMenuPanel: {fileID: 413282013}
   settingsPanel: {fileID: 1470330478}
   infoPanel: {fileID: 0}
+--- !u!114 &1588853339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588853333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9787fe47c47941f43bf45d23a14800e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1670762476
 GameObject:
   m_ObjectHideFlags: 0

@@ -57,8 +57,8 @@ namespace PirateQuest.Gameplay.Items
                     health.Heal(PlayerHealth.MaxHealth / 2);
                     break;
             }
-
             animator.Play(hitStateName, 0, 0f);
+            AudioManager.Play(type == PickupType.Dash ? SfxId.PickupDash : SfxId.PickupItem);
             Destroy(gameObject, destroyDelay);
         }
     }

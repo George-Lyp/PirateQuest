@@ -172,6 +172,28 @@ MonoBehaviour:
   mixer: {fileID: 24100000, guid: 3ae0159def140084f8791709e1db5db9, type: 2}
   musicSource: {fileID: 265204327}
   sfxSource: {fileID: 265204326}
+  sfxEntries:
+  - id: 0
+    clip: {fileID: 8300000, guid: 99bc339b275bd1c4cbdf11797b1a29cd, type: 3}
+    volume: 0.8
+  - id: 1
+    clip: {fileID: 8300000, guid: ee65ee315695209468afdff1a413c6c6, type: 3}
+    volume: 0.7
+  - id: 2
+    clip: {fileID: 8300000, guid: 7a0e7ad9722e9c14abcc6adfb93c4081, type: 3}
+    volume: 1
+  - id: 3
+    clip: {fileID: 8300000, guid: a7a095e41eff13241809fc7120788d8f, type: 3}
+    volume: 0.8
+  - id: 4
+    clip: {fileID: 8300000, guid: 4c8d0249d152ebc42883897371db9a35, type: 3}
+    volume: 0.9
+  - id: 5
+    clip: {fileID: 8300000, guid: ac4cda3a97ee33743a1ce80dbd3e2e0c, type: 3}
+    volume: 1
+  - id: 6
+    clip: {fileID: 8300000, guid: 9443d247595ca594abdecb9b5a90406b, type: 3}
+    volume: 0.7
 --- !u!82 &265204326
 AudioSource:
   m_ObjectHideFlags: 0
