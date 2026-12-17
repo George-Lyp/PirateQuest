@@ -37,6 +37,7 @@ namespace PirateQuest.UI
             }
 
             if (panelRoot != null) panelRoot.SetActive(true);
+            AudioManager.Play(SfxId.GameOver);
         }
 
         public void Retry()

@@ -15,6 +15,8 @@ namespace PirateQuest.Core
         PickupItem,
         PickupDash,
         MenuConfirm,
+        GameOver,
+        Victory,
     }
 
     [Serializable]

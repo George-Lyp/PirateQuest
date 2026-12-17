@@ -11,21 +11,11 @@ namespace PirateQuest.UI
         [SerializeField] private PixelNumber scoreNumber;
         [SerializeField] private PlayerController playerController;
         [SerializeField] private PlayerCombat playerCombat;
-        [SerializeField] private Key debugKey = Key.F9;
 
         private void Start()
         {
             if (panelRoot != null) panelRoot.SetActive(false);
         }
-
-        private void Update()
-        {
-            if (Keyboard.current != null && Keyboard.current[debugKey].wasPressedThisFrame)
-            {
-                Show();
-            }
-        }
-
         public void Show()
         {
             Time.timeScale = 0f;
@@ -38,9 +28,10 @@ namespace PirateQuest.UI
             }
 
             if (panelRoot != null) panelRoot.SetActive(true);
+            AudioManager.Play(SfxId.Victory);
         }
 
-       public void ReturnToMainMenu()
+        public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
 
