@@ -17,4 +17,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Area2_PalmTreeIsland.unity
     guid: 930faa934782e114ab7f8a723b9b5932
+  - enabled: 1
+    path: Assets/Scenes/Area3_PirateShip.unity
+    guid: 0ccefba0cf7bd404986b0dbb47769712
   m_configObjects: {}
