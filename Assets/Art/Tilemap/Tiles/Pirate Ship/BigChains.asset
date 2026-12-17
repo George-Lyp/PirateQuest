@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: BigChains
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: ed29706797f241a4bbf04ba7670cdec3, type: 3}
+  - {fileID: 21300000, guid: 5347e2a648a6eb94897d89b14f744bf5, type: 3}
+  - {fileID: 21300000, guid: bb3c4d43311bbb340aaf41d92600959e, type: 3}
+  - {fileID: 21300000, guid: 021391fd4e5577a42ae3589b51ac5b96, type: 3}
+  - {fileID: 21300000, guid: 7165a4a7097cb314a944b8f7b4e4643e, type: 3}
+  - {fileID: 21300000, guid: f848e8971fb2844419df1c356d4901ec, type: 3}
+  - {fileID: 21300000, guid: b169c803934fe854599cb4724d013406, type: 3}
+  - {fileID: 21300000, guid: d51e194cd0fea9043bd5c58b92b6d90f, type: 3}
+  m_MinSpeed: 12
+  m_MaxSpeed: 12
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

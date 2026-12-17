@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Candle
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: c3f53d418a4f5ce469dc2a8d5c41a5c5, type: 3}
+  - {fileID: 21300000, guid: 1066dde259ac74e45bfe7666d7c4c020, type: 3}
+  - {fileID: 21300000, guid: b0b3baebb9f61594398f2df71fe6d28d, type: 3}
+  - {fileID: 21300000, guid: 2ab0821f2ee084b4291c47df51cf8d02, type: 3}
+  - {fileID: 21300000, guid: 999ec7e207bd37d41a82d262becc82bf, type: 3}
+  - {fileID: 21300000, guid: 807d49f44536b4f4aa087dcd7a5bd951, type: 3}
+  m_MinSpeed: 12
+  m_MaxSpeed: 12
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

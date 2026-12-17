@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Small Chains
+  m_EditorClassIdentifier: 
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: a059208bdf1308848a3c4b3cdfb295c4, type: 3}
+  - {fileID: 21300000, guid: 3795e728a5b032841b40bc8e69d5d6c9, type: 3}
+  - {fileID: 21300000, guid: 7ddf7a7f62189024d9f2bc0d316d4702, type: 3}
+  - {fileID: 21300000, guid: d0bceaa30a711f24db701a138fa8a07d, type: 3}
+  - {fileID: 21300000, guid: dae3404ca51d26b4cb133cc67415a059, type: 3}
+  - {fileID: 21300000, guid: 3c920a8bc53ff824c9aee29f108cd20c, type: 3}
+  - {fileID: 21300000, guid: 3baae37bad6831c4a81f6e1b7c3461b8, type: 3}
+  - {fileID: 21300000, guid: da4021699ab0d914f80ecf832f884e86, type: 3}
+  m_MinSpeed: 12
+  m_MaxSpeed: 12
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

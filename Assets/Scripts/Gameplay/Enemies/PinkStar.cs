@@ -8,8 +8,10 @@ namespace PirateQuest.Gameplay.Enemies
         [Header("巡逻")]
         [SerializeField] private float patrolDistance = 3f;
         [SerializeField] private float patrolSpeed = 1.2f;
+        [SerializeField] private float wallCheckDistance = 0.3f;
+        [SerializeField] private float wallWaitTime = 1.2f;
 
-        [Header("追逐")]
+        [Header("追击")]
         [SerializeField] private float hopSpeedX = 3.5f;
         [SerializeField] private float hopSpeedY = 7f;
         [SerializeField] private float hopInterval = 0.7f;
@@ -37,6 +39,8 @@ namespace PirateQuest.Gameplay.Enemies
         private int patrolDirection = 1;
         private float nextHopTime;
         private float nextAttackTime;
+        private bool waitingAtWall;
+        private float wallWaitUntil;
 
         protected override string StatePrefix => "PinkStar_";
 
@@ -85,6 +89,26 @@ namespace PirateQuest.Gameplay.Enemies
                 return;
             }
 
+            if (waitingAtWall)
+            {
+                if (Time.time < wallWaitUntil)
+                {
+                    SetVelocityX(0f);
+                    return;
+                }
+
+                waitingAtWall = false;
+                patrolDirection = -patrolDirection;
+            }
+
+            if (WallAhead())
+            {
+                waitingAtWall = true;
+                wallWaitUntil = Time.time + wallWaitTime;
+                SetVelocityX(0f);
+                return;
+            }
+
             if (Mathf.Abs(transform.position.x - spawnPoint.x) > patrolDistance)
             {
                 patrolDirection = transform.position.x > spawnPoint.x ? -1 : 1;
@@ -92,6 +116,13 @@ namespace PirateQuest.Gameplay.Enemies
 
             FaceDirection(patrolDirection);
             SetVelocityX(patrolDirection * patrolSpeed);
+        }
+
+        private bool WallAhead()
+        {
+            Vector2 origin = transform.position + Vector3.up * 0.3f;
+            RaycastHit2D hit = Physics2D.Raycast(origin, Vector2.right * patrolDirection, wallCheckDistance, groundLayer);
+            return hit.collider != null;
         }
 
         private void TickChase()
@@ -123,7 +154,6 @@ namespace PirateQuest.Gameplay.Enemies
             ChangeState(EnemyState.Windup);
             animator.Play(StatePrefix + "Windup");
             SetVelocityX(0f);
-            //bodyHitbox.enabled = false;
         }
 
         private void TickWindup()
@@ -145,7 +175,9 @@ namespace PirateQuest.Gameplay.Enemies
                 dashFinished = true;
                 SetVelocityX(0f);
             }
+
             attackHitbox.enabled = true;
+
             if (stateTime >= attackTotalTime)
             {
                 attackHitbox.enabled = false;
@@ -159,7 +191,6 @@ namespace PirateQuest.Gameplay.Enemies
             if (stateTime >= recoverTime)
             {
                 nextAttackTime = Time.time + attackCooldown;
-                //bodyHitbox.enabled = true;
                 ChangeState(EnemyState.Chase);
                 animator.CrossFade(StatePrefix + "Idle", 0.05f);
             }
@@ -178,7 +209,6 @@ namespace PirateQuest.Gameplay.Enemies
         {
             base.EnterHurt(sourcePosition);
             attackHitbox.enabled = false;
-            //bodyHitbox.enabled = true;
         }
 
         protected override void Die()
@@ -187,6 +217,7 @@ namespace PirateQuest.Gameplay.Enemies
             bodyHitbox.enabled = false;
             base.Die();
         }
+
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.green;
@@ -201,6 +232,10 @@ namespace PirateQuest.Gameplay.Enemies
             Vector3 center = Application.isPlaying ? (Vector3)spawnPoint : transform.position;
             Gizmos.color = Color.cyan;
             Gizmos.DrawLine(center + Vector3.left * patrolDistance, center + Vector3.right * patrolDistance);
+
+            Gizmos.color = Color.red;
+            Vector3 wallOrigin = transform.position + Vector3.up * 0.3f;
+            Gizmos.DrawLine(wallOrigin, wallOrigin + Vector3.right * patrolDirection * wallCheckDistance);
         }
     }
 }

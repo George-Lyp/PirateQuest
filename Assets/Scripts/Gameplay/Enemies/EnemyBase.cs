@@ -6,6 +6,7 @@ namespace PirateQuest.Gameplay.Enemies
 {
     public enum EnemyState
     {
+        Idle,
         Patrol,
         Chase,
         Windup,
